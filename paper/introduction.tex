@@ -1,0 +1,102 @@
+\section{Introduction}
+\label{sec:introduction}
+
+The mathematical structure of quantum theory is traditionally formulated in terms of complex Hilbert spaces, linear operators, and tensor product composition.
+A central question in the foundations of quantum theory is whether this representational framework can be obtained from more primitive structural assumptions, rather than postulated a priori.
+
+Reconstruction programs address this question by identifying operational or structural principles from which substantial parts of the Hilbert space formalism follow.
+Notable examples include Hardy’s axiomatization based on probabilistic distinguishability \cite{Hardy2001}, the operational framework of Chiribella, D’Ariano, and Perinotti \cite{Chiribella2011}, the information-theoretic reconstructions of Masanes and Müller \cite{Masanes2011}, and the structural convex-operational approach of Barnum and Wilce \cite{BarnumWilce2011}.
+These programs demonstrate that large portions of the quantum formalism can be recovered from carefully chosen axioms governing distinguishability, composition, and symmetry.
+
+The goal of the present work is not to derive quantum theory from operational or probabilistic primitives, but to isolate the minimal algebraic and structural conditions under which a distinguishability theory admits Hilbert-space representation. This approach separates representational consequences from interpretational commitments and makes explicit which structural assumptions are responsible for specific representational features.
+
+The present work develops a reconstruction based on a distinct primitive: combinatorial distinguishability of motion histories.
+Rather than beginning with states, probabilities, or measurements, we consider finite-support multiplicity bundles of admissible motion histories and a distinguishability functional defined on such bundles. 
+No vector space, inner product, amplitude structure, or probability interpretation is assumed at the outset.
+
+In the present work, motion histories provide the primitive domain on which distinguishability structure is defined. The representational results derived here depend only on the distinguishability axioms and therefore apply to any distinguishability functional defined on an abstract history domain. The motion-history structure provides compositional operations that will be important for future work connecting physically motivated compositional constraints to the algebraic axioms introduced here.
+
+The central structural assumptions constrain how distinguishability behaves under composition and cancellation of motion content.
+Two assumptions are particularly important:
+\begin{itemize}
+\item the \emph{third-order obstruction principle}, which asserts the absence of irreducible third-order distinguishability interactions among disjoint motion histories;
+\item a \emph{signed residual nonnegativity condition}, which requires residual distinguishability relative to the zero bundle to be nonnegative under cancellation of opposite multiplicity contributions.
+\end{itemize}
+These assumptions constrain distinguishability to be governed entirely by pairwise interactions between histories, excluding irreducible higher-order contributions. This restriction forces distinguishability to admit a quadratic kernel representation, which in turn induces Hilbert-space geometry.
+
+The main result of this paper is that any distinguishability functional satisfying the explicitly stated structural axioms admits a representation in a real Hilbert space.
+More precisely, the distinguishability functional admits a symmetric quadratic kernel representation, and the signed residual nonnegativity condition implies that the kernel is positive semidefinite.
+The induced kernel therefore determines a canonical real Hilbert-space representation via the Moore--Aronszajn construction, unique up to isometric equivalence.
+Distinguishability-preserving transformations act as orthogonal operators on this representation.
+
+Additional representational structures arise only under additional structural assumptions.
+If distinguishability factorizes under subsystem independence, the Hilbert representation acquires tensor product structure.
+If distinguishability admits a strongly continuous cyclic symmetry, the real Hilbert representation admits a compatible complex structure, constructed from the corresponding symmetry generator using functional calculus.
+In this regime, the induced symmetry operators act unitarily on the complexified invariant subspace.
+
+We emphasize the scope of the reconstruction.
+The results establish representational structure only.
+No measurement postulates, Born rule, observable algebra, or dynamical evolution laws are assumed or derived.
+The reconstruction identifies a Hilbert space representation sufficient to faithfully encode distinguishability structure, but does not assign probabilistic or measurement interpretation.
+
+\subsection{Conceptual positioning}
+
+The present reconstruction differs from existing approaches in both primitive assumptions and derivation strategy.
+
+Operational reconstructions typically begin with probability assignments to measurement outcomes.
+In contrast, the present work begins with combinatorial distinguishability of motion multiplicities, without introducing probability structure.
+
+Convex-operational approaches characterize states as elements of convex cones.
+Here, representational structure arises instead from algebraic constraints on distinguishability functionals on multiplicity bundles.
+
+The reconstruction also clarifies which representational features require additional assumptions.
+A real Hilbert space representation arises from the primitive and distinguishability axioms alone.
+Tensor product composition and compatible complex structure arise only under additional independence and symmetry assumptions.
+This separation isolates the minimal structural origin of Hilbert representation within the present framework.
+
+\subsection{Outline of the paper}
+
+The logical structure of the paper is as follows.
+
+Section~\ref{sec:primitive_motion_structure} introduces the primitive motion--multiplicity domain and defines distinguishability functionals.
+
+Section~\ref{sec:third_order_obstruction} formulates the third-order obstruction principle and establishes context-independence of second mixed differences.
+
+Section~\ref{sec:quadratic_kernel_representation} proves the quadratic representation theorem, showing that distinguishability functionals admit symmetric kernel representations.
+
+Section~\ref{sec:positive_semidefinite_kernel} proves that the kernel is positive semidefinite, yielding a well-defined inner product geometry.
+
+Section~\ref{sec:hilbert_space_representation} constructs the corresponding real Hilbert space representation.
+
+Section~\ref{sec:distinguishability_preserving_transformations} characterizes distinguishability-preserving transformations as orthogonal operators, and as unitary operators when a compatible complex structure is present.
+
+Section~\ref{sec:tensor_product_representation} establishes tensor product representation under subsystem independence.
+
+Section~\ref{sec:kinematic_structure_synthesis} shows that cyclic distinguishability symmetry induces a compatible complex structure on the invariant subspace where the symmetry acts nontrivially.
+
+Section~\ref{sec:representational_uniqueness} proves that minimal Hilbert representations satisfying the stated structural conditions are unique up to orthogonal or unitary equivalence, as appropriate to the real or complex setting.
+
+Section~\ref{sec:distinguishability_interpretation} develops the resulting geometric interpretation of distinguishability in the Hilbert representation.
+
+Section~\ref{sec:discussion} discusses scope, limitations, and relations to existing reconstruction programs.
+
+\subsection{Explicit assumption structure}
+
+The reconstruction relies on explicitly stated assumptions introduced throughout the paper:
+\begin{itemize}
+\item Primitive structural axioms governing motion histories and multiplicity bundles (Section~\ref{sec:primitive_motion_structure}),
+\item The third-order obstruction principle constraining distinguishability interactions (Section~\ref{sec:third_order_obstruction}),
+\item Signed residual nonnegativity ensuring positive semidefinite kernel structure (Section~\ref{sec:positive_semidefinite_kernel}),
+\item Conditional subsystem independence yielding tensor product representation (Section~\ref{sec:tensor_product_representation}),
+\item Conditional cyclic distinguishability symmetry yielding compatible complex structure (Section~\ref{sec:kinematic_structure_synthesis}).
+\end{itemize}
+All representational structures arise as consequences of these explicitly stated assumptions.
+
+\subsection{Summary of results}
+
+Under explicitly stated structural assumptions, the distinguishability functional admits a Hilbert space representation in which the kernel corresponds to an inner product, and the representation is unique up to isometric (orthogonal) equivalence.
+Additional representational features---including tensor product composition and compatible complex scalar structure---arise only under additional structural assumptions governing subsystem independence and symmetry.
+
+These results identify the minimal representational geometry required to faithfully encode distinguishability structure.
+They do not assume Hilbert-space structure, but derive it as the unique representational geometry compatible with the stated distinguishability axioms.
+

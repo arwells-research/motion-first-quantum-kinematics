@@ -1,0 +1,101 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Scope and representational consequences}
+
+This paper establishes the representational consequences of explicitly stated structural constraints on a distinguishability functional defined on finite-support multiplicity bundles of motion histories.
+The principal results are purely representational and may be summarized as follows:
+
+\begin{itemize}[leftmargin=2em]
+\item a symmetric quadratic kernel representation of distinguishability (Section~\ref{sec:quadratic_kernel_representation}),
+\item positive semidefiniteness of the kernel under signed residual nonnegativity (Section~\ref{sec:positive_semidefinite_kernel}),
+\item a canonical real Hilbert-space representation induced by the kernel (Section~\ref{sec:hilbert_space_representation}),
+\item orthogonal (and, where applicable, unitary) realization of distinguishability-preserving transformations (Section~\ref{sec:distinguishability_preserving_transformations}),
+\item tensor-product factorization under subsystem independence (Section~\ref{sec:tensor_product_representation}),
+\item and the emergence of compatible complex Hilbert-space structure under cyclic distinguishability symmetry (Section~\ref{sec:kinematic_structure_synthesis}).
+\end{itemize}
+
+Taken together, these results identify the precise algebraic conditions under which a distinguishability theory admits Hilbert-space representation. The representation is canonical up to isometric equivalence and faithfully encodes the distinguishability structure.
+
+Equally important are the elements not derived here.
+The present work does not assume or derive measurement postulates, the Born rule, observable algebras, Hamiltonian dynamics, or spacetime structure.
+The Hilbert-space representation obtained here should therefore be understood as a representational kinematic structure sufficient to encode distinguishability relations, not as a complete physical theory.
+
+\subsection{Interpretive status and role of motion-history structure}
+
+The results of this paper are representational in character.
+The primitive object is a distinguishability functional defined on finite-support multiplicity bundles of motion histories, and the derivations establish the algebraic conditions under which such a functional admits Hilbert-space representation.
+
+At the level of the present theorems, the motion-history domain $\mathcal{H}$ functions mathematically as the index set on which the distinguishability functional is defined.
+The representation results therefore apply to any distinguishability theory satisfying the stated axioms, independently of any additional physical interpretation of the histories themselves.
+The derivations rely only on algebraic and combinatorial properties of distinguishability on this domain and do not yet exploit additional compositional or geometric structure of histories.
+
+This separation is deliberate.
+The goal of the present work is not to derive quantum mechanics from operational primitives, but to isolate the minimal algebraic content required for Hilbert representability of a distinguishability theory and to separate optional structural enrichments into explicit assumption layers.
+In particular, the third-order obstruction principle and signed residual nonnegativity together characterize the precise algebraic boundary between distinguishability functionals that admit inner-product representation and those that do not: they are exactly the conditions under which distinguishability admits representation by a positive semidefinite quadratic kernel.
+
+At the same time, the motion-history formulation provides compositional structure not present in an abstract label set.
+Motion histories admit sequential concatenation and refinement through intermediate configurations, providing a natural setting for formulating physically motivated compositional constraints on distinguishability.
+
+One concrete candidate principle is compositional additivity of second mixed differences:
+if a history $\gamma$ decomposes as a sequential concatenation $\gamma = \gamma_2 \circ \gamma_1$ through an intermediate configuration $c$, and if $\eta$ is supported on histories that do not pass through the configuration $c$, then the second mixed difference satisfies
+\[
+(\Delta_{\gamma,\eta}D)(0)
+=
+(\Delta_{\gamma_1,\eta}D)(0)
++
+(\Delta_{\gamma_2,\eta}D)(0).
+\]
+This expresses a locality-in-composition condition: distinguishability interactions propagate additively through sequential refinement of motion histories.
+Since third mixed differences measure variation of second mixed differences under addition of disjoint histories (see Section~\ref{sec:third_order_obstruction}), such an additive compositional structure would imply the third-order obstruction principle.
+
+Establishing precise physical or structural conditions under which compositional locality implies third-order obstruction is an important direction for future work.
+Other candidate principles, including Markovian memory constraints and coarse-graining invariance of distinguishability, may provide alternative routes to the same algebraic consequences.
+
+From this perspective, the present paper establishes the representational core of a layered reconstruction program.
+The first layer, completed here, identifies the algebraic conditions necessary and sufficient for Hilbert representability of distinguishability.
+A second layer would connect physically motivated compositional constraints on motion histories to these algebraic conditions, thereby deriving Hilbert representation from structural properties of motion itself.
+
+\subsection{Relationship to interference hierarchy and prior reconstruction work}
+
+The third-order obstruction principle employed here is closely related to the interference hierarchy introduced by Sorkin~\cite{Sorkin1994}, which classifies physical theories according to the highest order of irreducible interference present in multi-path experiments.
+In Sorkin's framework, classical theories exhibit only first-order interference, quantum theory exhibits up to second-order interference, and higher-order interference would signal departures from standard quantum mechanics.
+
+Subsequent work by Ududec, Barnum, and Emerson~\cite{Ududec2011} and others has clarified that the absence of third-order interference plays a fundamental structural role in characterizing quantum theory.
+The third-order obstruction principle used here may be understood as an algebraic distinguishability formulation of this same structural constraint.
+Rather than expressing interference in terms of experimentally observed probability measures, the present formulation expresses it in terms of algebraic relations among distinguishability increments.
+The resulting quadratic kernel structure corresponds precisely to the absence of irreducible third-order contributions.
+
+This algebraic formulation complements convex-operational and probabilistic reconstructions of quantum theory, such as those of Hardy~\cite{Hardy2001}, Chiribella--D'Ariano--Perinotti~\cite{Chiribella2011}, Masanes--M\"uller~\cite{Masanes2011}, and Barnum--Wilce~\cite{BarnumWilce2011}.
+Those approaches begin with probabilistic or convex state spaces, whereas the present work begins with distinguishability structure defined on motion-history multiplicity bundles.
+The resulting reconstruction is therefore representational rather than operational: Hilbert-space structure emerges as the natural representation of distinguishability relations satisfying the stated structural constraints.
+
+The construction employed here is closely related mathematically to classical kernel and reproducing-kernel Hilbert-space (RKHS) constructions.
+The novelty lies not in the representation theorem itself, but in isolating the minimal algebraic distinguishability conditions under which such a representation is forced, and in identifying their relationship to motion-history structure and compositional principles.
+
+\subsection{Limitations and structural scope}
+
+The present results establish representational structure but do not yet derive a complete physical theory.
+In particular, three key elements remain outside the scope of the present reconstruction:
+
+\begin{itemize}[leftmargin=2em]
+\item a measurement framework relating distinguishability geometry to observable outcome probabilities,
+\item a dynamical framework specifying physically meaningful time evolution,
+\item and a derivation of the distinguishability axioms themselves from more primitive compositional or physical principles.
+\end{itemize}
+
+These limitations are intrinsic to the representational focus of the present work.
+The results identify necessary and sufficient algebraic conditions for Hilbert representability but do not yet establish why physically realized distinguishability structures must satisfy these conditions.
+
+\subsection{Future directions}
+
+Several natural extensions of the present framework suggest themselves.
+
+First, connecting the kernel-induced compatibility geometry to empirical probability assignments will require additional operational assumptions relating distinguishability to observable measurement statistics.
+
+Second, identifying physically meaningful transformation groups within the class of distinguishability-preserving operators will require additional dynamical or compositional constraints.
+
+Third, and most fundamentally, deriving the third-order obstruction principle and signed residual nonnegativity from compositional principles on motion histories would elevate the present reconstruction from a representation theorem to a fully explanatory derivation of Hilbert-space structure.
+
+Together, these directions define a systematic program for understanding the structural origin of Hilbert representation in distinguishability theories.
+The present paper establishes the representational core upon which such a program may be constructed.

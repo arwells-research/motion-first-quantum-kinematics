@@ -1,0 +1,146 @@
+\section{Tensor Product Representation}
+\label{sec:tensor_product_representation}
+
+Previous sections established that a distinguishability kernel \(K\) induces a canonical
+real Hilbert-space representation. This section identifies an additional, explicitly
+assumed structural condition under which composite motion domains admit a tensor-product
+Hilbert representation.
+
+No tensor-product structure is assumed at the primitive level. Instead, it arises as a
+representation of a factorization property of the composite kernel.
+
+\subsection{Independent motion domains and composite histories}
+
+Let \(\mathcal{H}_A\) and \(\mathcal{H}_B\) be motion-history sets for two domains.
+Define the composite history set
+\[
+\mathcal{H}_{AB}:=\mathcal{H}_A\times \mathcal{H}_B,
+\]
+with elements \((\gamma_A,\gamma_B)\) interpreted as joint occurrence of subsystem
+histories \(\gamma_A\in\mathcal{H}_A\) and \(\gamma_B\in\mathcal{H}_B\).
+
+Let \(\mathcal{M}_A,\mathcal{M}_B,\mathcal{M}_{AB}\) denote the corresponding
+finite-support multiplicity bundles, and let \(D_A,D_B,D_{AB}\) be distinguishability
+functionals on these domains with quadratic kernel representations
+\[
+D_A(m_A)-D_A(0)=\sum_{\gamma_A,\eta_A} m_A(\gamma_A)m_A(\eta_A)\,K_A(\gamma_A,\eta_A),
+\]
+\[
+D_B(m_B)-D_B(0)=\sum_{\gamma_B,\eta_B} m_B(\gamma_B)m_B(\eta_B)\,K_B(\gamma_B,\eta_B),
+\]
+\[
+D_{AB}(m_{AB})-D_{AB}(0)=\sum_{\Gamma,\Gamma'} m_{AB}(\Gamma)m_{AB}(\Gamma')\,K_{AB}(\Gamma,\Gamma'),
+\]
+where \(\Gamma,\Upsilon\in\mathcal{H}_{AB}\) and all kernels are symmetric.
+
+\subsection{Subsystem independence as a kernel factorization axiom}
+
+The tensor-product representation is conditional and requires an explicit independence
+assumption. In this paper we take independence in the following strong form.
+
+\begin{axiom}[Subsystem independence (kernel factorization)]
+\label{ax:subsystem_independence_kernel_factorization}
+For all \(\gamma_A,\eta_A\in\mathcal{H}_A\) and \(\gamma_B,\eta_B\in\mathcal{H}_B\),
+\[
+K_{AB}\big((\gamma_A,\gamma_B),(\eta_A,\eta_B)\big)
+=
+K_A(\gamma_A,\eta_A)\,K_B(\gamma_B,\eta_B).
+\]
+\end{axiom}
+
+\paragraph{Remark (scope).}
+Axiom~\ref{ax:subsystem_independence_kernel_factorization} is not derived from the primitive
+motion--multiplicity structure. It is an additional structural constraint asserting that
+all composite distinguishability interactions are determined multiplicatively by subsystem
+distinguishability interactions. The reconstruction uses this axiom only in this section.
+
+\subsection{Tensor-product Hilbert representation}
+
+Let \((\overline{\mathcal{V}}_A,\langle\cdot,\cdot\rangle_A,\psi_A)\) and
+\((\overline{\mathcal{V}}_B,\langle\cdot,\cdot\rangle_B,\psi_B)\) be the canonical real
+Hilbert representations of \(K_A\) and \(K_B\) constructed as in
+Section~\ref{sec:hilbert_space_representation}, so that
+\[
+K_A(\gamma_A,\eta_A)=\langle\psi_A(\gamma_A),\psi_A(\eta_A)\rangle_A,
+\qquad
+K_B(\gamma_B,\eta_B)=\langle\psi_B(\gamma_B),\psi_B(\eta_B)\rangle_B.
+\]
+
+Consider the algebraic tensor product \(\overline{\mathcal{V}}_A\odot \overline{\mathcal{V}}_B\)
+equipped with the bilinear form determined on elementary tensors by
+\[
+\langle x_A\otimes x_B,\,y_A\otimes y_B\rangle_{\otimes}
+:=
+\langle x_A,y_A\rangle_A\,\langle x_B,y_B\rangle_B,
+\]
+and extended bilinearly. Let \(\overline{\mathcal{V}}_A\otimes \overline{\mathcal{V}}_B\)
+denote the Hilbert-space completion of the corresponding pre-Hilbert space.
+
+Define the map on composite histories by
+\[
+\psi_{AB}(\gamma_A,\gamma_B)
+:=
+\psi_A(\gamma_A)\otimes \psi_B(\gamma_B)
+\in \overline{\mathcal{V}}_A\otimes \overline{\mathcal{V}}_B.
+\]
+
+\begin{proposition}[Kernel reproduction on composite histories]
+\label{prop:kernel_reproduction_tensor}
+Under Axiom~\ref{ax:subsystem_independence_kernel_factorization}, for all
+\((\gamma_A,\gamma_B),(\eta_A,\eta_B)\in\mathcal{H}_{AB}\),
+\[
+\big\langle
+\psi_{AB}(\gamma_A,\gamma_B),\,
+\psi_{AB}(\eta_A,\eta_B)
+\big\rangle_{\otimes}
+=
+K_{AB}\big((\gamma_A,\gamma_B),(\eta_A,\eta_B)\big).
+\]
+\end{proposition}
+
+\begin{proof}
+By definition of the tensor-product inner product and the subsystem representations,
+\begin{align*}
+\big\langle
+\psi_{AB}(\gamma_A,\gamma_B),\,
+\psi_{AB}(\eta_A,\eta_B)
+\big\rangle_{\otimes}
+&=
+\langle \psi_A(\gamma_A),\psi_A(\eta_A)\rangle_A\,
+\langle \psi_B(\gamma_B),\psi_B(\eta_B)\rangle_B
+\\
+&=
+K_A(\gamma_A,\eta_A)\,K_B(\gamma_B,\eta_B)
+\\
+&=
+K_{AB}\big((\gamma_A,\gamma_B),(\eta_A,\eta_B)\big),
+\end{align*}
+where the last equality is Axiom~\ref{ax:subsystem_independence_kernel_factorization}.
+\end{proof}
+
+\begin{theorem}[Tensor product representation theorem]
+\label{thm:tensor_product_representation}
+Assume Axiom~\ref{ax:subsystem_independence_kernel_factorization}. Then \(K_{AB}\) admits a
+real Hilbert-space representation on the tensor product space
+\[
+\overline{\mathcal{V}}_{AB}
+=
+\overline{\mathcal{V}}_A \otimes \overline{\mathcal{V}}_B,
+\]
+with embedding \(\psi_{AB}(\gamma_A,\gamma_B)=\psi_A(\gamma_A)\otimes\psi_B(\gamma_B)\) satisfying
+\[
+K_{AB}\big((\gamma_A,\gamma_B),(\eta_A,\eta_B)\big)
+=
+\big\langle
+\psi_{AB}(\gamma_A,\gamma_B),\,
+\psi_{AB}(\eta_A,\eta_B)
+\big\rangle_{\otimes}
+\]
+for all composite histories.
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{prop:kernel_reproduction_tensor} establishes kernel reproduction on the
+embedded histories. The span of \(\{\psi_{AB}(\gamma_A,\gamma_B)\}\) is dense by construction
+of the tensor-product completion, yielding a Hilbert-space representation of \(K_{AB}\).
+\end{proof}

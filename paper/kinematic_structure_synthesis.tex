@@ -1,0 +1,280 @@
+\section{Complex Structure Compatibility}
+\label{sec:kinematic_structure_synthesis}
+
+Section~\ref{sec:hilbert_space_representation} established that distinguishability
+admits a canonical real Hilbert-space representation
+\((\overline{\mathcal{V}},\langle\cdot,\cdot\rangle,\psi)\).
+This section identifies an additional structural condition under which this real
+Hilbert representation admits a compatible complex Hilbert structure.
+
+The result is conditional: complex structure is not assumed at the primitive level,
+but arises as a representation of cyclic distinguishability symmetry.
+
+\subsection{Cyclic distinguishability symmetry}
+
+We assume the distinguishability structure admits a continuous cyclic symmetry.
+
+\begin{definition}[Cyclic distinguishability symmetry]
+\label{def:cyclic_symmetry}
+A cyclic distinguishability symmetry is a strongly continuous one-parameter group
+\[
+T:\mathbb{R}\to \mathcal{B}(\overline{\mathcal{V}})
+\]
+of orthogonal operators satisfying
+
+\begin{enumerate}
+
+\item Group property:
+\[
+T(t+s)=T(t)T(s),
+\qquad
+T(0)=I,
+\]
+
+\item Strong continuity:
+\[
+\lim_{t\to 0}\|T(t)\psi-\psi\|=0
+\qquad \forall \psi\in\overline{\mathcal{V}},
+\]
+
+\item Distinguishability preservation:
+\[
+\langle T(t)\psi,T(t)\phi\rangle
+=
+\langle \psi,\phi\rangle
+\qquad \forall \psi,\phi\in\overline{\mathcal{V}}.
+\]
+
+\end{enumerate}
+
+\end{definition}
+
+Thus \(T(t)\) is a strongly continuous one-parameter orthogonal group on the real Hilbert space.
+
+\subsection{Generator of the symmetry}
+
+By Stone’s theorem for strongly continuous orthogonal groups on real Hilbert spaces
+(see, e.g., \cite{Stone1932,ReedSimon1980}), there exists a densely defined skew-adjoint operator
+
+\[
+A:\mathcal{D}(A)\subset\overline{\mathcal{V}}\to\overline{\mathcal{V}}
+\]
+
+such that
+
+\[
+T(t)=e^{tA}.
+\]
+
+Skew-adjointness means
+
+\[
+\langle A\psi,\phi\rangle
+=
+-
+\langle \psi,A\phi\rangle
+\qquad
+\forall \psi,\phi\in\mathcal{D}(A).
+\]
+
+The operator \(-A^2\) is self-adjoint and positive semidefinite.
+
+\subsection{Spectral structure and invariant decomposition}
+
+By the spectral theorem for self-adjoint operators, \(-A^2\) admits a spectral resolution
+
+\[
+-A^2
+=
+\int_0^\infty \lambda \, dE(\lambda),
+\]
+
+where \(E(\lambda)\) is a projection-valued measure.
+
+Define
+
+\[
+\mathcal{K}_0 := \ker(A),
+\qquad
+\mathcal{K}_1 := \overline{\mathrm{ran}(A)}.
+\]
+
+Then
+
+\[
+\overline{\mathcal{V}}
+=
+\mathcal{K}_0
+\oplus
+\mathcal{K}_1,
+\]
+
+with both subspaces invariant under \(T(t)\).
+
+The operator \(A\) vanishes on \(\mathcal{K}_0\), while \(-A^2\) is strictly positive
+on \(\mathcal{K}_1\).
+
+\paragraph{Remark (spectral structure).}
+In finite dimension, \(\mathcal{K}_1\) decomposes into orthogonal two-dimensional
+invariant subspaces corresponding to rotations.
+In infinite dimension, the spectral measure of \(-A^2\) may include continuous components.
+The functional calculus construction below applies uniformly in both cases,
+yielding a well-defined operator on the entire invariant subspace \(\mathcal{K}_1\).
+
+\subsection{Construction of the complex structure operator}
+
+Define
+
+\[
+J
+:=
+A(-A^2)^{-1/2}
+\quad \text{on } \mathcal{K}_1,
+\]
+
+using the functional calculus for self-adjoint operators.
+
+\begin{proposition}
+\label{prop:J_properties}
+
+The operator \(J\) satisfies:
+
+\begin{enumerate}
+
+\item \(J^2=-I\) on \(\mathcal{K}_1\),
+
+\item \(J^*=-J\),
+
+\item \(J\) preserves the inner product:
+\[
+\langle J\psi,J\phi\rangle
+=
+\langle \psi,\phi\rangle.
+\]
+
+\end{enumerate}
+
+\end{proposition}
+
+\begin{proof}
+
+Since functional calculus respects algebraic relations,
+
+\[
+J^2
+=
+A(-A^2)^{-1/2}A(-A^2)^{-1/2}
+=
+A^2(-A^2)^{-1}
+=
+-I.
+\]
+
+Because \(A\) is skew-adjoint and \((-A^2)^{-1/2}\) is self-adjoint, their product is skew-adjoint:
+
+\[
+J^*=-J.
+\]
+
+Thus
+
+\[
+\langle J\psi,J\phi\rangle
+=
+\langle \psi,J^*J\phi\rangle
+=
+\langle \psi,(-J^2)\phi\rangle
+=
+\langle \psi,\phi\rangle.
+\]
+
+\end{proof}
+
+\subsection{Induced complex Hilbert structure}
+
+Define complex scalar multiplication on \(\mathcal{K}_1\) by
+
+\[
+(a+ib)\psi
+:=
+a\psi
++
+bJ\psi,
+\qquad
+a,b\in\mathbb{R}.
+\]
+
+Define the complex inner product
+
+\[
+\langle \psi,\phi\rangle_{\mathbb{C}}
+:=
+\langle \psi,\phi\rangle
+-
+i\langle \psi,J\phi\rangle.
+\]
+
+\begin{proposition}
+\label{prop:complex_inner_product}
+
+This defines a complex Hilbert space structure on \(\mathcal{K}_1\).
+
+\end{proposition}
+
+\begin{proof}
+
+The relation \(J^2=-I\) ensures compatibility with complex multiplication.
+Skew-adjointness of \(J\) ensures Hermiticity:
+
+\[
+\langle \psi,\phi\rangle_{\mathbb{C}}
+=
+\overline{\langle \phi,\psi\rangle_{\mathbb{C}}}.
+\]
+
+Positive definiteness follows from
+
+\[
+\langle \psi,\psi\rangle_{\mathbb{C}}
+=
+\langle \psi,\psi\rangle \ge 0.
+\]
+
+Completeness is inherited from the real Hilbert structure.
+
+\end{proof}
+
+\subsection{Compatibility theorem}
+
+\begin{theorem}[Complex structure compatibility]
+\label{thm:complex_structure_compatibility}
+
+Let \((\overline{\mathcal{V}},\langle\cdot,\cdot\rangle)\) be the real Hilbert representation
+of distinguishability. If the distinguishability structure admits cyclic symmetry
+(Definition~\ref{def:cyclic_symmetry}), then the invariant subspace
+\(\mathcal{K}_1=\overline{\mathrm{ran}(A)}\) admits a compatible complex Hilbert space structure.
+
+\end{theorem}
+
+\begin{proof}
+
+Stone’s theorem provides a skew-adjoint generator \(A\).
+
+Functional calculus defines \(J=A(-A^2)^{-1/2}\), which satisfies
+\(J^2=-I\) and preserves the inner product (Proposition~\ref{prop:J_properties}).
+
+Thus \(\mathcal{K}_1\) admits a complex Hilbert structure compatible with the
+distinguishability representation.
+
+\end{proof}
+
+\subsection{Minimality of complex structure}
+
+A quaternionic Hilbert structure would require two independent operators satisfying
+the quaternion relations. Cyclic symmetry provides only a single generator and thus
+determines at most one compatible complex structure.
+
+Therefore, cyclic distinguishability symmetry is sufficient to induce complex Hilbert
+structure but does not determine quaternionic structure.
+
+Additional symmetry assumptions would be required to obtain a quaternionic representation.

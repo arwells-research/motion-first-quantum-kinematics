@@ -1,0 +1,187 @@
+\section{Distinguishability-Preserving Transformations}
+\label{sec:distinguishability_preserving_transformations}
+
+Section~\ref{sec:hilbert_space_representation} constructed a real Hilbert space
+\(\overline{\mathcal{V}}\) and an embedding
+\[
+\psi:\mathcal{H}\to \overline{\mathcal{V}}
+\]
+satisfying
+\[
+\langle \psi(\gamma),\psi(\eta)\rangle
+=
+K(\gamma,\eta),
+\qquad
+\gamma,\eta\in\mathcal{H},
+\]
+where \(K\) is the distinguishability kernel.
+
+This section shows that every distinguishability-preserving transformation of motion histories
+induces a unique Hilbert-space isometry, and that bijective distinguishability-preserving
+transformations correspond to unitary operators.
+
+\subsection{Distinguishability-preserving transformations}
+
+\begin{definition}[Distinguishability-preserving transformation]
+\label{def:distinguishability_preserving_transformation}
+A transformation
+\[
+T:\mathcal{H}\to\mathcal{H}
+\]
+is distinguishability-preserving if
+\[
+K(T\gamma,T\eta)
+=
+K(\gamma,\eta)
+\qquad
+\forall \gamma,\eta\in\mathcal{H}.
+\]
+\end{definition}
+
+This condition states that the kernel—and hence all distinguishability relations—is invariant under \(T\).
+
+\subsection{Induced operator on the dense span}
+
+Let
+\[
+\mathcal{D}
+:=
+\mathrm{span}\{\psi(\gamma)\mid \gamma\in\mathcal{H}\}
+\subset \overline{\mathcal{V}}.
+\]
+
+\begin{definition}[Induced operator on the dense domain]
+\label{def:induced_operator}
+Define a linear operator
+\[
+U_0:\mathcal{D}\to \overline{\mathcal{V}}
+\]
+by specifying its action on generators,
+\[
+U_0 \psi(\gamma) := \psi(T\gamma),
+\qquad \gamma\in\mathcal{H},
+\]
+and extending linearly.
+\end{definition}
+
+\begin{lemma}[Well-definedness]
+\label{lem:U0_well_defined}
+The operator \(U_0\) is well-defined.
+\end{lemma}
+
+\begin{proof}
+Suppose
+\[
+\sum_{i=1}^n a_i \psi(\gamma_i) = 0
+\quad \text{in } \overline{\mathcal{V}}.
+\]
+Then
+\[
+\left\|
+\sum_{i=1}^n a_i \psi(\gamma_i)
+\right\|^2
+=
+\sum_{i,j} a_i a_j K(\gamma_i,\gamma_j)
+=0.
+\]
+Because \(T\) preserves the kernel,
+\[
+\sum_{i,j} a_i a_j K(T\gamma_i,T\gamma_j)
+=
+\sum_{i,j} a_i a_j K(\gamma_i,\gamma_j)
+=0.
+\]
+Therefore
+\[
+\left\|
+\sum_{i=1}^n a_i \psi(T\gamma_i)
+\right\|^2
+=0,
+\]
+which implies
+\[
+\sum_{i=1}^n a_i \psi(T\gamma_i)=0.
+\]
+Thus \(U_0\) maps zero to zero and is well-defined.
+\end{proof}
+
+\subsection{Isometry property}
+
+\begin{proposition}[Inner product preservation on the dense domain]
+\label{prop:U0_isometry}
+For all \(v,w\in\mathcal{D}\),
+\[
+\langle U_0 v, U_0 w\rangle
+=
+\langle v,w\rangle.
+\]
+\end{proposition}
+
+\begin{proof}
+It suffices to verify this on generators:
+\[
+\langle U_0\psi(\gamma), U_0\psi(\eta)\rangle
+=
+\langle \psi(T\gamma), \psi(T\eta)\rangle
+=
+K(T\gamma,T\eta)
+=
+K(\gamma,\eta)
+=
+\langle \psi(\gamma),\psi(\eta)\rangle.
+\]
+Bilinearity extends the result to all \(v,w\in\mathcal{D}\).
+\end{proof}
+
+Thus \(U_0\) is an isometry on the dense subspace \(\mathcal{D}\).
+
+\subsection{Extension to the Hilbert space}
+
+\begin{theorem}[Existence of induced isometry]
+\label{thm:induced_isometry}
+There exists a unique linear isometry
+\[
+U:\overline{\mathcal{V}}\to \overline{\mathcal{V}}
+\]
+such that
+\[
+U\psi(\gamma)=\psi(T\gamma)
+\qquad
+\forall \gamma\in\mathcal{H}.
+\]
+\end{theorem}
+
+\begin{proof}
+Since \(\mathcal{D}\) is dense in \(\overline{\mathcal{V}}\) and \(U_0\) preserves norms,
+\(U_0\) is continuous with respect to the Hilbert-space norm.
+Therefore it extends uniquely by continuity to the completion.
+The extension preserves inner products by continuity.
+\end{proof}
+
+\subsection{Unitary representation of bijective transformations}
+
+\begin{theorem}[Unitary representation theorem]
+\label{thm:unitary_representation}
+If \(T:\mathcal{H}\to\mathcal{H}\) is a bijective
+distinguishability-preserving transformation, then the induced operator
+\[
+U:\overline{\mathcal{V}}\to\overline{\mathcal{V}}
+\]
+is unitary.
+\end{theorem}
+
+\begin{proof}
+Since \(T\) is bijective, its inverse \(T^{-1}\) is also distinguishability-preserving.
+Applying Theorem~\ref{thm:induced_isometry} to \(T^{-1}\) yields an isometry \(U^{-1}\)
+satisfying
+\[
+U^{-1}\psi(\gamma)=\psi(T^{-1}\gamma).
+\]
+Therefore \(U\) is invertible and preserves inner products.
+Hence \(U\) is unitary.
+\end{proof}
+
+\subsection{Interpretation}
+
+Distinguishability-preserving transformations of motion histories correspond exactly to Hilbert-space isometries of the induced representation.
+Bijective distinguishability-preserving transformations correspond to unitary operators.

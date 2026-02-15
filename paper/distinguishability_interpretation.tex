@@ -1,0 +1,167 @@
+\section{Distinguishability Interpretation}
+\label{sec:distinguishability_interpretation}
+
+\subsection{Distinguishability as Primitive Structure}
+
+The primitive structural object introduced in Section~\ref{sec:primitive_motion_structure} is the distinguishability functional
+\[
+D:\mathcal{M}\to\mathbb{R},
+\]
+defined on finite-support multiplicity bundles of admissible motion histories.
+
+Sections~\ref{sec:third_order_obstruction} through
+\ref{sec:kinematic_structure_synthesis} established that, under the structural consistency principles specified therein, this functional admits a representation of the form
+\[
+D(m)-D(0)
+=
+\langle \psi(m),\psi(m)\rangle,
+\]
+where $\psi(m)$ lies in a real Hilbert space $\mathcal{K}$ and $\langle\cdot,\cdot\rangle$ denotes its inner product. Under the additional cyclic symmetry assumption of Section~\ref{sec:kinematic_structure_synthesis}, this structure admits a compatible complex Hilbert space representation on the invariant subspace where the symmetry acts nontrivially.
+
+In particular, for elementary motion histories $\gamma\in\mathcal{H}$,
+\[
+D(\delta_\gamma)-D(0)
+=
+\langle \psi(\gamma),\psi(\gamma)\rangle.
+\]
+
+Thus distinguishability is represented geometrically as squared Hilbert-space norm.
+
+No probabilistic, measurement-theoretic, or statistical interpretation is assumed in this construction.
+
+Distinguishability is a primitive structural invariant defined on motion history multiplicities.
+
+
+\subsection{Relative Distinguishability Between Motion Histories}
+
+For motion histories $\gamma,\eta\in\mathcal{H}$, the inner product
+\[
+\langle \psi(\gamma),\psi(\eta)\rangle
+\]
+provides a bilinear invariant associated with their distinguishability structure.
+
+This quantity is determined by the quadratic kernel representation established in
+Section~\ref{sec:positive_semidefinite_kernel} and the Hilbert-space construction of
+Section~\ref{sec:hilbert_space_representation}.
+
+Geometrically:
+
+\begin{itemize}
+
+\item Orthogonality,
+\[
+\langle \psi(\gamma),\psi(\eta)\rangle = 0,
+\]
+indicates that the corresponding motion histories have no shared distinguishability component in the representation.
+
+\item Collinearity,
+\[
+\psi(\gamma) = \lambda \psi(\eta),
+\]
+indicates proportional distinguishability structure.
+
+\end{itemize}
+
+Thus distinguishability relations correspond to geometric relations in the Hilbert representation.
+
+
+\subsection{Normalized Compatibility Measure}
+
+For motion histories with nonzero norm, define normalized vectors
+\[
+\tilde{\psi}(\gamma)
+=
+\frac{\psi(\gamma)}
+{\|\psi(\gamma)\|}.
+\]
+
+Define the compatibility measure
+\[
+T(\gamma,\eta)
+=
+|\langle \tilde{\psi}(\gamma),\tilde{\psi}(\eta)\rangle|^2.
+\]
+
+This quantity satisfies:
+
+\begin{enumerate}
+
+\item Non-negativity:
+\[
+T(\gamma,\eta)\ge 0,
+\]
+
+\item Normalization:
+\[
+T(\gamma,\gamma)=1,
+\]
+
+\item Symmetry:
+\[
+T(\gamma,\eta)=T(\eta,\gamma),
+\]
+
+\item Invariance under distinguishability-preserving unitary transformations.
+
+\end{enumerate}
+
+These properties follow directly from the Hilbert-space representation and the unitary representation of distinguishability-preserving transformations established in
+Sections~\ref{sec:hilbert_space_representation}
+and~\ref{sec:distinguishability_preserving_transformations}.
+
+
+\subsection{Geometric Interpretation}
+
+The compatibility measure $T(\gamma,\eta)$ is a derived geometric invariant of the distinguishability representation.
+
+It quantifies the degree of geometric overlap between the Hilbert-space representations of motion histories.
+
+In particular:
+
+\begin{itemize}
+
+\item $T(\gamma,\eta)=1$ when the normalized representations coincide,
+
+\item $T(\gamma,\eta)=0$ when the representations are orthogonal,
+
+\item Intermediate values correspond to intermediate geometric alignment.
+
+\end{itemize}
+
+This interpretation is purely geometric and follows directly from the Hilbert-space structure.
+
+
+\subsection{Relation to Probability Structure}
+
+The compatibility measure $T(\gamma,\eta)$ possesses mathematical properties analogous to transition probability expressions in quantum theory.
+
+However, no probabilistic interpretation is assumed or derived in the present reconstruction.
+
+The present framework establishes only the geometric representation of distinguishability.
+
+Identification of $T(\gamma,\eta)$ with empirical probabilities would require additional operational assumptions not introduced here.
+
+
+\subsection{Structural Meaning of Hilbert Representation}
+
+The Hilbert space constructed in Section~\ref{sec:hilbert_space_representation} provides a geometric representation of the distinguishability kernel.
+
+In this representation:
+
+\begin{itemize}
+
+\item the inner product reproduces distinguishability relations,
+
+\item distinguishability-preserving transformations are represented by unitary operators,
+
+\item composition of independent motion domains is represented by tensor product structure,
+
+\item cyclic distinguishability symmetry induces a compatible complex structure.
+
+\end{itemize}
+
+These structures arise as representations compatible with the distinguishability kernel and the structural assumptions specified in the preceding sections.
+
+No probabilistic, measurement, or amplitude interpretation is assumed in their construction.
+
+The resulting Hilbert-space geometry represents the distinguishability structure defined on motion histories.

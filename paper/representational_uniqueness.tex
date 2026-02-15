@@ -1,0 +1,177 @@
+\section{Representational Uniqueness}
+\label{sec:representational_uniqueness}
+
+Sections~\ref{sec:positive_semidefinite_kernel} and
+\ref{sec:hilbert_space_representation}
+established that the distinguishability kernel
+\[
+K:\mathcal{H}\times\mathcal{H}\to\mathbb{R}
+\]
+admits a real Hilbert-space representation: there exists a real Hilbert space
+\((\overline{\mathcal{V}},\langle\cdot,\cdot\rangle)\) and an embedding
+\[
+\psi:\mathcal{H}\to \overline{\mathcal{V}}
+\]
+such that
+\[
+K(\gamma,\eta)
+=
+\langle \psi(\gamma),\psi(\eta)\rangle
+\qquad
+\forall \gamma,\eta\in\mathcal{H}.
+\]
+
+This section shows that, under a standard minimality condition, this representation
+is unique up to isometric isomorphism.
+
+\subsection{Kernel representations}
+
+\begin{definition}[Kernel representation]
+A kernel representation of \(K\) consists of a real Hilbert space
+\((\mathcal{V},\langle\cdot,\cdot\rangle_{\mathcal{V}})\) and a map
+\[
+\psi:\mathcal{H}\to\mathcal{V}
+\]
+such that
+\[
+K(\gamma,\eta)
+=
+\langle \psi(\gamma),\psi(\eta)\rangle_{\mathcal{V}}
+\]
+for all motion histories \(\gamma,\eta\).
+\end{definition}
+
+\begin{definition}[Minimal representation]
+A kernel representation \((\mathcal{V},\psi)\) is minimal if the linear span
+\[
+\mathrm{span}\{\psi(\gamma):\gamma\in\mathcal{H}\}
+\]
+is dense in \(\mathcal{V}\).
+\end{definition}
+
+Minimality excludes redundant orthogonal directions not determined by the kernel.
+
+\subsection{Existence of minimal representations}
+
+\begin{proposition}
+A minimal kernel representation of \(K\) exists.
+\end{proposition}
+
+\begin{proof}
+Section~\ref{sec:hilbert_space_representation} constructs a real Hilbert space
+\(\overline{\mathcal{V}}\) as the completion of the quotient space
+\(\mathcal{V}_0/\mathcal{N}\), where \(\mathcal{V}_0\) is the finite-support
+formal multiplicity space and \(\mathcal{N}\) is the null space of the induced
+bilinear form.
+
+By construction, the embedded vectors \(\psi(\gamma)=[\delta_\gamma]\) span
+\(\mathcal{V}_0/\mathcal{N}\), and their span is dense in the completion
+\(\overline{\mathcal{V}}\).
+
+Thus the representation constructed there is minimal.
+\end{proof}
+
+\subsection{Uniqueness up to isometric isomorphism}
+
+\begin{theorem}[Representational uniqueness]
+\label{thm:representational_uniqueness}
+Let \((\mathcal{V}_1,\psi_1)\) and \((\mathcal{V}_2,\psi_2)\) be minimal kernel
+representations of the same kernel \(K\).
+Then there exists a unique isometric isomorphism
+\[
+U:\mathcal{V}_1\to\mathcal{V}_2
+\]
+such that
+\[
+U\psi_1(\gamma)=\psi_2(\gamma)
+\qquad
+\forall \gamma\in\mathcal{H}.
+\]
+\end{theorem}
+
+\begin{proof}
+
+Define \(U\) first on the algebraic span of \(\{\psi_1(\gamma)\}\) by linear extension of
+\[
+U\psi_1(\gamma):=\psi_2(\gamma).
+\]
+
+To show this is well defined, suppose
+\[
+\sum_{i=1}^n a_i\psi_1(\gamma_i)=0.
+\]
+
+Then
+\[
+\left\|
+\sum_{i=1}^n a_i\psi_2(\gamma_i)
+\right\|^2
+=
+\sum_{i,j} a_i a_j
+\langle \psi_2(\gamma_i),\psi_2(\gamma_j)\rangle
+=
+\sum_{i,j} a_i a_j K(\gamma_i,\gamma_j).
+\]
+
+Since the same expression equals
+\[
+\left\|
+\sum_{i=1}^n a_i\psi_1(\gamma_i)
+\right\|^2
+=0,
+\]
+it follows that
+\[
+\sum_{i=1}^n a_i\psi_2(\gamma_i)=0.
+\]
+
+Thus \(U\) is well defined.
+
+For motion histories \(\gamma,\eta\),
+
+\[
+\langle U\psi_1(\gamma),U\psi_1(\eta)\rangle
+=
+\langle \psi_2(\gamma),\psi_2(\eta)\rangle
+=
+K(\gamma,\eta)
+=
+\langle \psi_1(\gamma),\psi_1(\eta)\rangle.
+\]
+
+By linearity, this holds on the entire algebraic span.
+
+Thus \(U\) preserves inner products on a dense subspace and extends uniquely by
+continuity to an isometric linear operator
+\[
+U:\mathcal{V}_1\to\mathcal{V}_2.
+\]
+
+Minimality of both representations implies that the span of embedded histories
+is dense in both spaces. Since an isometry has closed range, the range of \(U\)
+is both dense and closed, hence equals \(\mathcal{V}_2\).
+
+Thus \(U\) is an isometric isomorphism.
+
+Uniqueness follows because the images of \(\psi_1(\gamma)\) determine \(U\) on
+a dense subset.
+
+\end{proof}
+
+\begin{corollary}
+\label{cor:representation_uniqueness}
+
+The minimal Hilbert-space representation of a positive semidefinite kernel is
+unique up to isometric isomorphism.
+
+\end{corollary}
+
+\paragraph{Interpretation.}
+
+This result shows that the Hilbert-space representation constructed in
+Section~\ref{sec:hilbert_space_representation} is canonical:
+once the kernel \(K\) is fixed, the associated minimal Hilbert space and embedding
+are uniquely determined up to orthogonal equivalence.
+
+Thus the representational structure is fully determined by the distinguishability kernel,
+with no additional representational freedom beyond isometric relabeling.

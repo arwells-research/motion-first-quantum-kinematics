@@ -1,0 +1,203 @@
+\section{Hilbert Space Representation}
+\label{sec:hilbert_space_representation}
+
+Section~\ref{sec:positive_semidefinite_kernel} established that the distinguishability functional admits a quadratic representation with a symmetric positive semidefinite kernel \(K\).
+In this section we construct the canonical real Hilbert space representation associated to \(K\) via the standard Gram/Moore--Aronszajn procedure.
+
+\subsection{Formal linear span}
+
+We denote the set of admissible motion histories by \(\mathcal{H}\).
+
+\begin{definition}[Finite-support coefficient space]
+\label{def:formal_multiplicity_space}
+Let \(\mathcal{V}_0\) be the real vector space of all finite-support functions
+\[
+v:\mathcal{H}\to\mathbb{R},
+\qquad
+\mathrm{supp}(v)\ \text{finite}.
+\]
+\end{definition}
+
+Elements of \(\mathcal{V}_0\) are finite real linear combinations of elementary basis functions \(\delta_\gamma\), \(\gamma\in\mathcal{H}\).
+
+\subsection{Kernel-induced bilinear form}
+
+\begin{definition}[Kernel bilinear form]
+\label{def:kernel_bilinear_form}
+Define a symmetric bilinear form on \(\mathcal{V}_0\) by
+\[
+\langle v,w\rangle_0
+:=
+\sum_{\gamma,\eta\in \mathcal{H}}
+v(\gamma)\,w(\eta)\,K(\gamma,\eta),
+\qquad
+v,w\in\mathcal{V}_0.
+\]
+\end{definition}
+
+The sum is finite because \(v\) and \(w\) have finite support.
+By symmetry of \(K\), \(\langle\cdot,\cdot\rangle_0\) is symmetric.
+By Theorem~\ref{thm:positive_semidefinite_kernel}, it is positive semidefinite:
+\[
+\langle v,v\rangle_0 \ge 0
+\qquad
+\forall v\in\mathcal{V}_0.
+\]
+
+\subsection{Null space and quotient}
+
+\begin{definition}[Null space]
+\label{def:null_space}
+Define the null space
+\[
+\mathcal{N}
+:=
+\{\,v\in\mathcal{V}_0 \mid \langle v,v\rangle_0 = 0\,\}.
+\]
+\end{definition}
+
+\begin{lemma}[Null vectors are orthogonal to all vectors]
+\label{lem:null_orthogonal}
+If \(n\in\mathcal{N}\), then \(\langle n,w\rangle_0=0\) for all \(w\in\mathcal{V}_0\).
+\end{lemma}
+
+\begin{proof}
+Fix \(n\in\mathcal{N}\) and \(w\in\mathcal{V}_0\).
+For any \(t\in\mathbb{R}\), positive semidefiniteness gives
+\[
+0 \le \langle n+t w,\, n+t w\rangle_0
+= \langle n,n\rangle_0 + 2t\langle n,w\rangle_0 + t^2\langle w,w\rangle_0
+= 2t\langle n,w\rangle_0 + t^2\langle w,w\rangle_0,
+\]
+since \(\langle n,n\rangle_0=0\).
+If \(\langle n,w\rangle_0\neq 0\), choosing \(t\) with opposite sign and sufficiently small magnitude makes the right-hand side negative, a contradiction.
+Hence \(\langle n,w\rangle_0=0\).
+\end{proof}
+
+\begin{proposition}[The null space is a linear subspace]
+\label{prop:null_space_linear}
+\(\mathcal{N}\) is a linear subspace of \(\mathcal{V}_0\).
+\end{proposition}
+
+\begin{proof}
+Let \(n_1,n_2\in\mathcal{N}\) and \(a,b\in\mathbb{R}\).
+By Lemma~\ref{lem:null_orthogonal}, \(\langle n_1,n_2\rangle_0=0\), and therefore
+\[
+\langle a n_1 + b n_2,\, a n_1 + b n_2\rangle_0
+= a^2\langle n_1,n_1\rangle_0 + 2ab\langle n_1,n_2\rangle_0 + b^2\langle n_2,n_2\rangle_0
+=0.
+\]
+Thus \(a n_1 + b n_2\in\mathcal{N}\).
+\end{proof}
+
+\begin{definition}[Quotient pre-Hilbert space]
+\label{def:quotient_space}
+Let
+\[
+\mathcal{V} := \mathcal{V}_0 / \mathcal{N}.
+\]
+For \(v\in\mathcal{V}_0\) write \([v]\) for its equivalence class modulo \(\mathcal{N}\).
+\end{definition}
+
+\begin{proposition}[Inner product on the quotient]
+\label{prop:quotient_inner_product}
+Define
+\[
+\langle [v],[w]\rangle := \langle v,w\rangle_0.
+\]
+Then this is well-defined and defines an inner product on \(\mathcal{V}\).
+\end{proposition}
+
+\begin{proof}
+If \(v'=v+n_1\) and \(w'=w+n_2\) with \(n_1,n_2\in\mathcal{N}\), then by Lemma~\ref{lem:null_orthogonal},
+\[
+\langle v',w'\rangle_0
+=
+\langle v,w\rangle_0
++\langle n_1,w\rangle_0
++\langle v,n_2\rangle_0
++\langle n_1,n_2\rangle_0
+=
+\langle v,w\rangle_0.
+\]
+Thus the definition is independent of representatives.
+Positive definiteness follows because \(\langle [v],[v]\rangle=0\) implies \(v\in\mathcal{N}\), hence \([v]=0\) in \(\mathcal{V}\).
+\end{proof}
+
+\subsection{Hilbert space completion}
+
+Let \(\|\cdot\|\) be the norm induced by \(\langle\cdot,\cdot\rangle\) on \(\mathcal{V}\).
+Let \(\overline{\mathcal{V}}\) denote the completion of \(\mathcal{V}\) with respect to this norm.
+We refer to \(\overline{\mathcal{V}}\) as the (canonical) real Hilbert space induced by \(K\).
+
+\subsection{Motion-history embedding and kernel representation}
+
+\begin{definition}[Canonical embedding]
+\label{def:history_embedding}
+Define \(\psi:\mathcal{H}\to \overline{\mathcal{V}}\) by
+\[
+\psi(\gamma) := [\delta_\gamma],
+\]
+viewing \([\delta_\gamma]\in\mathcal{V}\subset\overline{\mathcal{V}}\).
+\end{definition}
+
+\begin{theorem}[Kernel representation]
+\label{thm:hilbert_space_representation}
+For all motion histories \(\gamma,\eta\in\mathcal{H}\),
+\[
+\langle \psi(\gamma),\psi(\eta)\rangle
+=
+K(\gamma,\eta).
+\]
+\end{theorem}
+
+\begin{proof}
+By definition of the quotient inner product and Definition~\ref{def:kernel_bilinear_form},
+\[
+\langle \psi(\gamma),\psi(\eta)\rangle
+=
+\langle [\delta_\gamma],[\delta_\eta]\rangle
+=
+\langle \delta_\gamma,\delta_\eta\rangle_0
+=
+K(\gamma,\eta).
+\]
+\end{proof}
+
+\subsection{Distinguishability as squared norm}
+
+For a multiplicity bundle \(m\in\mathcal{M}\), view \(m\) as an element of \(\mathcal{V}_0\) by extension to a finite-support real function on \(\mathcal{H}\).
+Define
+\[
+\Psi(m) := \sum_{\gamma\in \mathrm{supp}(m)} m(\gamma)\,\psi(\gamma)\ \in\ \overline{\mathcal{V}}.
+\]
+
+\begin{theorem}[Distinguishability representation]
+\label{thm:distinguishability_hilbert_representation}
+For every multiplicity bundle \(m\in\mathcal{M}\),
+\[
+D(m)-D(0)
+=
+\|\Psi(m)\|^2.
+\]
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:quadratic_representation} and bilinearity of the inner product,
+\begin{align*}
+\|\Psi(m)\|^2
+&=
+\left\langle
+\sum_{\gamma} m(\gamma)\psi(\gamma),
+\sum_{\eta} m(\eta)\psi(\eta)
+\right\rangle
+=
+\sum_{\gamma,\eta} m(\gamma)m(\eta)\,\langle \psi(\gamma),\psi(\eta)\rangle
+\\
+&=
+\sum_{\gamma,\eta} m(\gamma)m(\eta)\,K(\gamma,\eta)
+=
+D(m)-D(0),
+\end{align*}
+where the sums are finite because \(m\) has finite support.
+\end{proof}

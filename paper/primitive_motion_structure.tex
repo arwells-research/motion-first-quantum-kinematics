@@ -1,0 +1,214 @@
+\section{Primitive Motion Structure}
+\label{sec:primitive_motion_structure}
+
+This section introduces the primitive structural domain on which the reconstruction is based.
+Only combinatorial structure and structural indistinguishability relations are introduced.
+No vector space, inner product, kernel, or Hilbert structure is assumed.
+
+\subsection{Configuration Space}
+
+\begin{definition}[Configuration space]
+Let $\mathcal{C}$ denote a nonempty set, called the configuration space.
+Elements $c \in \mathcal{C}$ are called configurations.
+\end{definition}
+
+No geometric, topological, or algebraic structure on $\mathcal{C}$ is assumed.
+
+\subsection{Admissible Motion Histories}
+
+\begin{definition}[Admissible motion history]
+An admissible motion history is a finite ordered sequence of configurations
+\[
+\gamma = (c_0, c_1, \dots, c_n),
+\]
+where $n \ge 0$ and each $c_i \in \mathcal{C}$.
+The set of all admissible motion histories is denoted $\mathcal{H}$.
+\end{definition}
+
+\begin{definition}[Initial and terminal configurations]
+Let $\gamma = (c_0, c_1, \dots, c_n) \in \mathcal{H}$.
+Define
+\[
+\mathrm{init}(\gamma) := c_0,
+\qquad
+\mathrm{term}(\gamma) := c_n.
+\]
+\end{definition}
+
+\subsection{Sequential Composition}
+
+\begin{definition}[Sequential composition]
+Let
+\[
+\gamma_1 = (c_0, c_1, \dots, c_n),
+\qquad
+\gamma_2 = (d_0, d_1, \dots, d_m)
+\]
+be admissible motion histories.
+If $\mathrm{term}(\gamma_1) = \mathrm{init}(\gamma_2)$, equivalently $c_n = d_0$, define
+\[
+\gamma_2 \circ \gamma_1 := (c_0, c_1, \dots, c_n, d_1, d_2, \dots, d_m).
+\]
+\end{definition}
+
+\begin{proposition}[Associativity of sequential composition]
+Sequential composition is associative wherever both sides are defined.
+\end{proposition}
+
+\begin{proof}
+Let $\gamma_1,\gamma_2,\gamma_3 \in \mathcal{H}$ be such that both $(\gamma_3 \circ \gamma_2)\circ \gamma_1$ and $\gamma_3 \circ (\gamma_2 \circ \gamma_1)$ are defined.
+Write
+\[
+\gamma_1 = (c_0,\dots,c_n),\quad
+\gamma_2 = (d_0,\dots,d_m),\quad
+\gamma_3 = (e_0,\dots,e_\ell),
+\]
+with $c_n=d_0$ and $d_m=e_0$.
+Then both compositions yield
+\[
+(c_0,\dots,c_n,d_1,\dots,d_m,e_1,\dots,e_\ell).
+\]
+Thus associativity holds.
+\end{proof}
+
+\subsection{Multiplicity Bundles}
+
+\begin{definition}[Multiplicity bundle]
+A multiplicity bundle is a function
+\[
+m : \mathcal{H} \to \mathbb{N}_0
+\]
+with finite support, meaning
+\[
+\mathrm{supp}(m) := \{ \gamma \in \mathcal{H} : m(\gamma) \neq 0 \}
+\]
+is finite.
+The value $m(\gamma)$ is called the multiplicity of $\gamma$ in $m$.
+\end{definition}
+
+Multiplicity bundles represent combinatorial collections of motion histories.
+Only multiplicity information is retained; no additional labeling structure is assumed.
+
+\subsection{Disjoint Union}
+
+\begin{definition}[Disjoint union of bundles]
+Let $m_1,m_2$ be multiplicity bundles.
+Define their disjoint union $m_1 \oplus m_2$ by
+\[
+(m_1 \oplus m_2)(\gamma) := m_1(\gamma) + m_2(\gamma)
+\quad
+\text{for all }\gamma \in \mathcal{H}.
+\]
+\end{definition}
+
+\begin{proposition}[Associativity and commutativity of disjoint union]
+For all bundles $m_1,m_2,m_3$,
+\[
+(m_1 \oplus m_2)\oplus m_3 = m_1 \oplus (m_2 \oplus m_3),
+\qquad
+m_1 \oplus m_2 = m_2 \oplus m_1.
+\]
+\end{proposition}
+
+\begin{proof}
+Both identities follow immediately from associativity and commutativity of addition in $\mathbb{N}_0$ evaluated pointwise on $\mathcal{H}$.
+\end{proof}
+
+\subsection{Permutation Invariance}
+
+\begin{definition}[Permutation invariance]
+Structural properties depend only on multiplicity functions and not on auxiliary labeling of identical motion histories.
+Equivalently, multiplicity bundles that coincide pointwise as functions $\mathcal{H} \to \mathbb{N}_0$ are structurally identical.
+\end{definition}
+
+This ensures that only combinatorial multiplicity information is relevant.
+
+\subsection{Coarse-Graining}
+
+\begin{definition}[Coarse-graining]
+Coarse-graining is the operation of replacing any labeled realization of motion histories with its multiplicity bundle
+\[
+m : \mathcal{H} \to \mathbb{N}_0,
+\]
+thereby discarding auxiliary labels and retaining only multiplicity structure.
+\end{definition}
+
+\subsection{Structural Indistinguishability and Cancellation Consistency}
+
+\begin{definition}[Structural indistinguishability]
+Structural indistinguishability is defined as a primitive equivalence relation
+\[
+\sim
+\]
+on the set of multiplicity bundles.
+This relation captures when two multiplicity bundles are structurally indistinguishable at the primitive level, prior to introduction of any quantitative distinguishability functional.
+\end{definition}
+
+The distinguishability functional introduced in Section~\ref{sec:third_order_obstruction}
+refines this primitive equivalence relation by assigning quantitative distinguishability values to multiplicity bundles.
+Structural indistinguishability corresponds to the absence of distinguishability at the primitive structural level,
+while the functional provides a quantitative representation consistent with this primitive relation.
+No quantitative or algebraic structure is assumed at the level of the primitive equivalence itself.
+
+\begin{definition}[Cancellation consistency]
+\label{def:cancellation_consistency}
+Let $m_1,m_2,m_3$ be multiplicity bundles.
+If
+\[
+m_1 \oplus m_3 \sim m_2 \oplus m_3,
+\]
+then
+\[
+m_1 \sim m_2.
+\]
+\end{definition}
+
+Cancellation consistency asserts that shared motion content does not affect structural distinguishability.
+
+This property ensures that structural indistinguishability depends only on relative motion content and not on shared additive components.
+
+\subsection{Primitive Structural Domain}
+
+The primitive structural domain consists of:
+
+\begin{itemize}
+\item configuration space $\mathcal{C}$,
+\item admissible motion histories $\mathcal{H}$,
+\item sequential composition of motion histories,
+\item multiplicity bundles,
+\item disjoint union of bundles,
+\item permutation invariance,
+\item coarse-graining to multiplicity bundles,
+\item structural indistinguishability and cancellation consistency.
+\end{itemize}
+
+No vector space structure, inner product, kernel, or Hilbert space structure is introduced at this stage.
+
+\subsection{Illustrative example: lattice motion histories}
+\label{subsec:lattice_example}
+
+To provide a concrete example, consider a particle constrained to move on a discrete lattice $\mathbb{Z}^d$.
+The configuration space is then $\mathcal{C} = \mathbb{Z}^d$, and an admissible motion history is a finite sequence
+\[
+\gamma = (x_0, x_1, \dots, x_n),
+\qquad x_i \in \mathbb{Z}^d,
+\]
+representing the particle's successive positions at discrete stages.
+
+Multiplicity bundles correspond to finite-support nonnegative-integer combinations of such histories.
+For example, a bundle may assign multiplicity 2 to one path and multiplicity 1 to another, representing a collection of histories with specified counts.
+
+Sequential composition has a simple interpretation in this setting.
+If a history $\gamma_1$ ends at position $x$ and a history $\gamma_2$ begins at the same position $x$, their composition $\gamma_2 \circ \gamma_1$ is the concatenated sequence obtained by joining the paths at the shared endpoint.
+This corresponds physically to extending a motion trajectory by appending a subsequent segment.
+
+The distinguishability functional $D$, introduced in Section~\ref{sec:third_order_obstruction}, assigns a real value to multiplicity bundles, encoding their distinguishability relations.
+For instance, two histories that differ only locally but reconverge to the same endpoint may exhibit limited distinguishability, while histories that diverge substantially may be more distinguishable.
+The reconstruction developed here shows that if this distinguishability structure satisfies the obstruction and nonnegativity principles, then it necessarily admits a canonical real Hilbert-space representation.
+
+In this context, the third-order obstruction principle asserts that distinguishability does not contain irreducible three-way interactions between disjoint histories.
+Equivalently, all distinguishability relations are completely determined by pairwise interactions, with no independent third-order contributions.
+As shown in the following sections, this structural condition is precisely what ensures that distinguishability admits a quadratic kernel representation and therefore a canonical real Hilbert-space realization.
+
+This lattice example serves only as an illustration.
+The formal reconstruction applies to arbitrary configuration spaces and distinguishability functionals satisfying the stated axioms, independent of any geometric or lattice-specific structure.

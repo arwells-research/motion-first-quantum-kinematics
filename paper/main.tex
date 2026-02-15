@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+
+% --- core math + theorem machinery ---
+\usepackage{amsmath,amssymb,amsthm}
+
+% --- layout / lists / links ---
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% --- theorem environments ---
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{axiom}{Axiom}[section]
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\title{Motion-First Reconstruction of Quantum Kinematics}
+\author{A. R. Wells \\ Dual-Frame Research Group}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This work derives Hilbert-space representational structure from primitive structural properties of motion histories and their distinguishability relations. Starting from configuration space, admissible motion histories, and explicitly stated distinguishability axioms, we show that distinguishability admits a symmetric quadratic kernel representation and that signed residual nonnegativity forces this kernel to be positive semidefinite. The resulting kernel induces a canonical real Hilbert-space representation, unique up to isometric equivalence, in which distinguishability-preserving transformations act as orthogonal operators. Under an explicit subsystem independence assumption, composite motion domains factorize and the representation takes tensor-product form. Under an explicit cyclic symmetry assumption, the real representation admits a compatible complex structure on the invariant subspace of the symmetry generator. No probabilistic, measurement, or dynamical postulates are assumed or derived; the results establish representational structure only.
+\end{abstract}
+
+\tableofcontents
+
+\input{introduction}
+
+\input{primitive_motion_structure}
+
+\input{third_order_vanishing_equivalence}
+
+\input{quadratic_kernel_representation}
+
+\input{positive_semidefinite_kernel}
+
+\input{hilbert_space_representation}
+
+\input{orthogonal_transformation_representation}
+
+\input{tensor_product_representation}
+
+\input{kinematic_structure_synthesis}
+
+\input{representational_uniqueness}
+
+\input{distinguishability_interpretation}
+
+\input{discussion}
+
+\appendix
+
+\input{appendix_psd_algebra}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

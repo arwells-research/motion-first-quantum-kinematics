@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+type: software
+
+title: "Motion-First Reconstruction of Quantum Kinematics"
+
+authors:
+  - family-names: "Wells"
+    given-names: "A. R."
+    affiliation: "Dual-Frame Research Group"
+    orcid: "https://orcid.org/0009-0003-1053-9421"
+
+repository-code: "https://github.com/arwells-research/motion-first-quantum-kinematics"
+
+license: "MIT"
+
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.18646221"
+    description: "All versions DOI"
+  - type: doi
+    value: "10.5281/zenodo.18646222"
+    description: "Version 1 DOI"
+
+preferred-citation:
+  type: article
+  title: "Motion-First Reconstruction of Quantum Kinematics"
+  authors:
+    - family-names: "Wells"
+      given-names: "A. R."
+      affiliation: "Dual-Frame Research Group"
+      orcid: "https://orcid.org/0009-0003-1053-9421"
+  year: 2026
+  publisher: "Zenodo"
+  doi: "10.5281/zenodo.18646222"
+  url: "https://doi.org/10.5281/zenodo.18646222"
+  license: "CC-BY-4.0"
+  

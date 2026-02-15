@@ -1,0 +1,150 @@
+\section{Appendix A: Algebraic Structure of Residual Nonnegativity}
+\label{sec:appendix_psd_algebra}
+
+This appendix provides an algebraic unpacking of the \emph{canonical} signed residual
+nonnegativity axiom used in Section~\ref{sec:positive_semidefinite_kernel}, and clarifies
+its relationship to a \emph{stronger} cancellation-relative residual inequality that one
+might also consider. The purpose is interpretive transparency only: the derivation of
+positive semidefiniteness in the main text relies solely on the canonical axiom stated
+relative to the zero bundle baseline.
+
+No additional assumptions are introduced in this appendix.
+
+\subsection{Quadratic distinguishability form on a finite support}
+
+Section~\ref{sec:quadratic_kernel_representation} establishes that the distinguishability
+functional admits a quadratic representation
+\begin{equation}
+D(m) - D(0)
+=
+\sum_{\gamma,\eta}
+m(\gamma)\,m(\eta)\,K(\gamma,\eta),
+\label{eq:appendix_quadratic_representation}
+\end{equation}
+for a symmetric kernel $K$.
+
+Fix a finite family $\Gamma=\{\gamma_1,\dots,\gamma_n\}\subset\mathcal{H}$ and identify
+multiplicity bundles supported on $\Gamma$ with vectors $u\in\mathbb{N}_0^n$ via
+$u_i := m(\gamma_i)$. Write $K^{(\Gamma)}=(K(\gamma_i,\gamma_j))_{i,j=1}^n$ and define the
+quadratic form
+\begin{equation}
+q(u)
+:=
+D(m_u) - D(0)
+=
+u^{T}K^{(\Gamma)}u,
+\label{eq:appendix_quadratic_form}
+\end{equation}
+as well as the associated symmetric bilinear form
+\begin{equation}
+B(x,y):=x^{T}K^{(\Gamma)}y.
+\label{eq:appendix_bilinear_form}
+\end{equation}
+
+\subsection{Canonical signed residual nonnegativity (zero-baseline form)}
+
+The axiom used in the main text (Axiom~\ref{ax:signed_residual_nonnegativity}) is the
+following \emph{zero-baseline} condition: for every $z\in\mathbb{Z}^n$, decomposed
+componentwise as $z=z^{+}-z^{-}$ with $z^{+},z^{-}\in\mathbb{N}_0^n$, one has
+\begin{equation}
+Q_{\Gamma}(z)
+:=
+D(m_{z^{+}}) + D(m_{z^{-}}) - 2D(0)
+\ge 0.
+\label{eq:appendix_signed_residual}
+\end{equation}
+In terms of $q$, this reads
+\begin{equation}
+Q_{\Gamma}(z)=q(z^{+})+q(z^{-}).
+\label{eq:appendix_signed_residual_quadratic}
+\end{equation}
+
+The usefulness of the zero-baseline formulation is that $z^{+}$ and $z^{-}$ have
+disjoint support by construction, hence the cross term vanishes:
+\begin{equation}
+z^{T}K^{(\Gamma)}z
+=
+(z^{+}-z^{-})^{T}K^{(\Gamma)}(z^{+}-z^{-})
+=
+q(z^{+})+q(z^{-})-2B(z^{+},z^{-})
+=
+q(z^{+})+q(z^{-}).
+\label{eq:appendix_integer_psd_identity}
+\end{equation}
+Therefore \eqref{eq:appendix_signed_residual_quadratic} is equivalent (on $\Gamma$) to
+integer-lattice positivity of the quadratic form:
+\begin{equation}
+z^{T}K^{(\Gamma)}z\ge 0
+\qquad \forall z\in\mathbb{Z}^n,
+\end{equation}
+which is the starting point for the integers $\to$ rationals $\to$ reals extension in
+Section~\ref{sec:positive_semidefinite_kernel}.
+
+\subsection{A stronger cancellation-relative residual inequality}
+
+Independently of the canonical axiom above, one may also consider a \emph{cancellation-relative}
+residual distinguishability between arbitrary $u,v\in\mathbb{N}_0^n$. Define shared content
+$w:=u\wedge v$ componentwise, and residual portions $u':=u-w$ and $v':=v-w$, so that
+$\mathrm{supp}(u')\cap \mathrm{supp}(v')=\emptyset$. A natural cancellation-relative residual is
+\begin{equation}
+\Delta(u,v)
+:=
+D(m_u)+D(m_v)-2D(m_w).
+\label{eq:appendix_delta_definition}
+\end{equation}
+
+Substituting \eqref{eq:appendix_quadratic_form} and expanding yields
+\begin{align}
+\Delta(u,v)
+&=
+\bigl(q(u)-q(w)\bigr)+\bigl(q(v)-q(w)\bigr)
+\nonumber\\
+&=
+q(u')+q(v') + 2B(w,u')+2B(w,v').
+\label{eq:appendix_delta_expanded}
+\end{align}
+
+\paragraph{Cross-term remark (the point that can be missed).}
+Even though $u'$ and $v'$ have disjoint support, the inequality $\Delta(u,v)\ge 0$ would
+\emph{also} constrain the cross terms $B(w,u')$ and $B(w,v')$ appearing in
+\eqref{eq:appendix_delta_expanded}; it is therefore strictly stronger than the canonical
+zero-baseline axiom, which only controls the disjoint-support situation via
+\eqref{eq:appendix_signed_residual}.
+
+\subsection{Relationship between the two notions}
+
+The relationship relevant for the main text is the following.
+
+\begin{itemize}[leftmargin=2em]
+\item The positive-semidefinite kernel proof in Section~\ref{sec:positive_semidefinite_kernel}
+requires only the zero-baseline axiom \eqref{eq:appendix_signed_residual}, because the
+construction $z=z^{+}-z^{-}$ produces disjoint supports and hence eliminates cross terms
+automatically via \eqref{eq:appendix_integer_psd_identity}.
+
+\item The cancellation-relative inequality $\Delta(u,v)\ge 0$, if assumed, would impose
+additional restrictions on how distinguishability interacts between shared motion content
+$w$ and residual content $u',v'$, precisely through the cross terms in
+\eqref{eq:appendix_delta_expanded}. This stronger condition is \emph{not} assumed or used
+in the reconstruction.
+\end{itemize}
+
+Accordingly, this appendix is included only to prevent conflation of these two distinct
+nonnegativity notions: the reconstruction uses the canonical signed residual nonnegativity
+axiom relative to the zero bundle baseline, and does not appeal to any stronger
+cancellation-relative residual constraint.
+
+\subsection{Role in the reconstruction}
+
+In summary, the canonical signed residual nonnegativity axiom supplies exactly what is
+needed to pass from the quadratic representation to a Hilbert-space representation:
+
+\begin{itemize}[leftmargin=2em]
+\item integer-lattice positivity of $u^{T}K^{(\Gamma)}u$ on each finite $\Gamma$,
+\item extension to rational and real coefficients by scaling and continuity in finite dimension,
+\item positive semidefiniteness of each finite Gram matrix $K^{(\Gamma)}$,
+\item construction of the real Hilbert representation by quotient and completion.
+\end{itemize}
+
+The cancellation-relative expansion \eqref{eq:appendix_delta_expanded} provides a useful
+algebraic decomposition, but it plays no logical role in the derivations.
+

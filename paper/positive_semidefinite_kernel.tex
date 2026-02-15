@@ -1,0 +1,200 @@
+\section{Positive Semidefinite Kernel}
+\label{sec:positive_semidefinite_kernel}
+
+Section~\ref{sec:quadratic_kernel_representation} established that, under the third-order obstruction principle, the distinguishability functional admits a symmetric quadratic representation
+\[
+D(m)-D(0)
+=
+\sum_{\gamma,\eta\in \mathrm{supp}(m)} m(\gamma)\,m(\eta)\,K(\gamma,\eta),
+\]
+for a symmetric kernel \(K:\mathcal{H}\times\mathcal{H}\to\mathbb{R}\).
+This section introduces an explicit nonnegativity assumption on signed multiplicity differences and shows that it forces \(K\) to be positive semidefinite, which is the key input for the Hilbert space representation constructed in the next section.
+
+\subsection{What must be shown}
+
+Fix a finite family of histories
+\(
+\Gamma=\{\gamma_1,\dots,\gamma_n\}\subset\mathcal{H}.
+\)
+Write \(K^{(\Gamma)}\in\mathbb{R}^{n\times n}\) for the restriction matrix
+\[
+K^{(\Gamma)} := \bigl(K(\gamma_i,\gamma_j)\bigr)_{i,j=1}^n.
+\]
+Positive semidefiniteness means that for every \(x\in\mathbb{R}^n\),
+\[
+x^{T}K^{(\Gamma)}x \ge 0.
+\]
+Equivalently, the quadratic form induced by \(K\) is nonnegative on all finite real linear combinations supported on \(\Gamma\).
+
+\subsection{Signed residual nonnegativity}
+
+At the primitive level, multiplicity bundles take values in \(\mathbb{N}_0\).
+To express a nonnegativity principle for signed multiplicity differences, we use the standard decomposition of an integer vector into positive and negative parts.
+
+Let \(\mathbb{Z}^{(\Gamma)}\cong \mathbb{Z}^n\) denote the abelian group of integer functions \(z:\Gamma\to\mathbb{Z}\).
+Given \(z\in\mathbb{Z}^n\), write
+\[
+z=z^{+}-z^{-},
+\qquad
+z^{+}_i:=\max(z_i,0),\quad z^{-}_i:=\max(-z_i,0),
+\]
+so \(z^{+},z^{-}\in\mathbb{N}_0^n\).
+Let \(m_{z^{+}},m_{z^{-}}\in\mathcal{M}\) denote the corresponding multiplicity bundles supported on \(\Gamma\).
+
+\begin{axiom}[Signed residual nonnegativity]
+\label{ax:signed_residual_nonnegativity}
+For every finite \(\Gamma=\{\gamma_1,\dots,\gamma_n\}\subset\mathcal{H}\) and every \(z\in\mathbb{Z}^n\),
+define
+\[
+Q_\Gamma(z)
+:=
+D(m_{z^{+}}) + D(m_{z^{-}}) - 2D(0).
+\]
+Then
+\[
+Q_\Gamma(z)\ge 0.
+\]
+\end{axiom}
+
+\paragraph{Remark.}
+Axiom~\ref{ax:signed_residual_nonnegativity} is a positivity condition formulated relative to the zero bundle.
+It is the only positivity assumption used to obtain positive semidefiniteness of the kernel.
+No cancellation-relative residual inequality of the form \(D(u)+D(v)-2D(u\wedge v)\ge 0\) is assumed.
+
+\subsection{Integer-lattice positivity}
+
+We now show that Axiom~\ref{ax:signed_residual_nonnegativity} implies nonnegativity of the quadratic form defined by \(K^{(\Gamma)}\) on the integer lattice \(\mathbb{Z}^n\).
+
+\begin{proposition}[Integer-lattice positivity]
+\label{prop:integer_lattice_psd}
+For every finite \(\Gamma=\{\gamma_1,\dots,\gamma_n\}\subset\mathcal{H}\) and every \(z\in\mathbb{Z}^n\),
+\[
+z^{T}K^{(\Gamma)}z \ge 0.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix \(z\in\mathbb{Z}^n\) and write \(z=z^{+}-z^{-}\) with \(z^{+},z^{-}\in\mathbb{N}_0^n\).
+By the quadratic representation theorem (Theorem~\ref{thm:quadratic_representation}), we have
+\[
+D(m_{z^{+}})-D(0)=(z^{+})^{T}K^{(\Gamma)}z^{+},
+\qquad
+D(m_{z^{-}})-D(0)=(z^{-})^{T}K^{(\Gamma)}z^{-}.
+\]
+Moreover, by bilinearity of the associated form on \(\mathbb{R}^n\),
+\[
+z^{T}K^{(\Gamma)}z
+=
+(z^{+}-z^{-})^{T}K^{(\Gamma)}(z^{+}-z^{-})
+=
+(z^{+})^{T}K^{(\Gamma)}z^{+}
++
+(z^{-})^{T}K^{(\Gamma)}z^{-}
+-
+2(z^{+})^{T}K^{(\Gamma)}z^{-}.
+\]
+On the other hand, applying Theorem~\ref{thm:quadratic_representation} to the bundles \(m_{z^{+}}\) and \(m_{z^{-}}\) yields
+\[
+Q_\Gamma(z)
+=
+\bigl(D(m_{z^{+}})-D(0)\bigr)
++
+\bigl(D(m_{z^{-}})-D(0)\bigr)
+=
+(z^{+})^{T}K^{(\Gamma)}z^{+} + (z^{-})^{T}K^{(\Gamma)}z^{-}.
+\]
+Therefore,
+\[
+z^{T}K^{(\Gamma)}z
+=
+Q_\Gamma(z) - 2(z^{+})^{T}K^{(\Gamma)}z^{-}.
+\]
+
+Because $z^{+}$ and $z^{-}$ have disjoint supports by construction, the bilinear cross term vanishes:
+\[
+(z^{+})^{T}K^{(\Gamma)}z^{-}
+=
+\sum_{i,j=1}^n z^{+}_i z^{-}_j K(\gamma_i,\gamma_j)
+= 0,
+\]
+since for every index pair $(i,j)$, at least one of $z^{+}_i$ or $z^{-}_j$ is zero.
+
+Therefore,
+\[
+z^{T}K^{(\Gamma)}z
+=
+(z^{+})^{T}K^{(\Gamma)}z^{+}
++
+(z^{-})^{T}K^{(\Gamma)}z^{-}
+=
+Q_\Gamma(z).
+\]
+
+By Axiom~\ref{ax:signed_residual_nonnegativity}, we have $Q_\Gamma(z)\ge 0$.
+Hence,
+\[
+z^{T}K^{(\Gamma)}z \ge 0.
+\]
+\end{proof}
+
+\subsection{Extension from integers to reals}
+
+Once nonnegativity holds on \(\mathbb{Z}^n\), it extends to \(\mathbb{Q}^n\) and then \(\mathbb{R}^n\) by scaling and continuity.
+
+\begin{lemma}[Rational extension]
+\label{lem:psd_rational_extension}
+Let \(M\) be a real symmetric \(n\times n\) matrix such that \(z^{T}Mz\ge 0\) for all \(z\in\mathbb{Z}^n\).
+Then \(q^{T}Mq\ge 0\) for all \(q\in\mathbb{Q}^n\).
+\end{lemma}
+
+\begin{proof}
+Let \(q\in\mathbb{Q}^n\). Choose \(b\in\mathbb{N}\) such that \(z:=bq\in\mathbb{Z}^n\).
+Then
+\[
+q^{T}Mq=\frac{1}{b^2}z^{T}Mz\ge 0.
+\]
+\end{proof}
+
+\begin{lemma}[Real extension by continuity]
+\label{lem:psd_real_extension}
+Let \(M\) be a real symmetric \(n\times n\) matrix such that \(q^{T}Mq\ge 0\) for all \(q\in\mathbb{Q}^n\).
+Then \(x^{T}Mx\ge 0\) for all \(x\in\mathbb{R}^n\).
+\end{lemma}
+
+\begin{proof}
+Fix \(x\in\mathbb{R}^n\). Choose \(q_k\in\mathbb{Q}^n\) with \(q_k\to x\).
+The map \(Q(y):=y^{T}My\) is continuous, hence
+\[
+x^{T}Mx = \lim_{k\to\infty} q_k^{T}Mq_k \ge 0.
+\]
+\end{proof}
+
+\begin{theorem}[Positive semidefinite kernel]
+\label{thm:positive_semidefinite_kernel}
+For every finite family \(\Gamma=\{\gamma_1,\dots,\gamma_n\}\subset\mathcal{H}\), the matrix
+\(K^{(\Gamma)}=(K(\gamma_i,\gamma_j))_{i,j=1}^n\) is positive semidefinite:
+\[
+x^{T}K^{(\Gamma)}x \ge 0
+\qquad
+\forall x\in\mathbb{R}^n.
+\]
+Equivalently, the bilinear form induced by \(K\) is positive semidefinite on the real vector space of finite formal linear combinations of histories supported on \(\Gamma\).
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:integer_lattice_psd}, \(z^{T}K^{(\Gamma)}z\ge 0\) for all \(z\in\mathbb{Z}^n\).
+Lemma~\ref{lem:psd_rational_extension} implies \(q^{T}K^{(\Gamma)}q\ge 0\) for all \(q\in\mathbb{Q}^n\).
+Lemma~\ref{lem:psd_real_extension} then yields \(x^{T}K^{(\Gamma)}x\ge 0\) for all \(x\in\mathbb{R}^n\).
+\end{proof}
+
+\subsection{Bilinear form viewpoint}
+
+For later use, it is convenient to regard \(K\) as defining a symmetric bilinear form on finite formal real linear combinations of histories.
+Fix finite \(\Gamma=\{\gamma_1,\dots,\gamma_n\}\) and write \(e_i\) for the basis element corresponding to \(\gamma_i\).
+Define
+\[
+\langle e_i,e_j\rangle := K(\gamma_i,\gamma_j),
+\]
+and extend bilinearly to \(\mathrm{span}_{\mathbb{R}}\{e_1,\dots,e_n\}\).
+Theorem~\ref{thm:positive_semidefinite_kernel} states that \(\langle\cdot,\cdot\rangle\) is positive semidefinite.
+The next section constructs the associated Hilbert representation by quotienting by the null space and completing.

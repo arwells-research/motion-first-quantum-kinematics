@@ -1,0 +1,152 @@
+\section{Quadratic Kernel Representation}
+\label{sec:quadratic_kernel_representation}
+
+This section establishes the quadratic representation of the distinguishability functional under the third-order obstruction principle.
+Using the equivalence proven in Section~\ref{sec:third_order_obstruction}, we work with the context-independence of second mixed differences on disjoint supports and construct a symmetric kernel whose quadratic form reproduces $D$ on finite-support multiplicity bundles.
+
+\subsection{Distinguishability functional}
+
+Let $\mathcal{M}$ denote the set of finite-support multiplicity bundles on $\mathcal{H}$, and let
+\[
+D:\mathcal{M}\to\mathbb{R}
+\]
+be a distinguishability functional.
+No linear, kernel, or positivity properties are assumed a priori.
+
+We write $0\in\mathcal{M}$ for the zero bundle defined by $0(\gamma)=0$ for all $\gamma\in\mathcal{H}$.
+
+\subsection{Second mixed differences and context-independence}
+
+For distinct histories $\gamma,\eta\in\mathcal{H}$ and any bundle $m\in\mathcal{M}$ disjoint from $\{\gamma,\eta\}$, define the second mixed difference
+\[
+(\Delta_{\gamma,\eta} D)(m)
+:=
+D(m \oplus \delta_\gamma \oplus \delta_\eta)
+-
+D(m \oplus \delta_\gamma)
+-
+D(m \oplus \delta_\eta)
++
+D(m).
+\]
+By Theorem~\ref{thm:third_order_equivalence}, the third-order obstruction principle implies that $(\Delta_{\gamma,\eta} D)(m)$ is independent of $m$ whenever $\mathrm{supp}(m)\cap\{\gamma,\eta\}=\emptyset$.
+Accordingly, for distinct $\gamma,\eta$ we may define
+\[
+B(\gamma,\eta)
+:=
+(\Delta_{\gamma,\eta} D)(0)
+=
+D(\delta_\gamma \oplus \delta_\eta) - D(\delta_\gamma) - D(\delta_\eta) + D(0).
+\]
+The quantity $B(\gamma,\eta)$ is symmetric in $\gamma$ and $\eta$.
+
+\subsection{Kernel definition}
+
+The quadratic representation will be expressed in terms of a symmetric kernel $K:\mathcal{H}\times\mathcal{H}\to\mathbb{R}$.
+We define $K$ by specifying both its off-diagonal and diagonal values.
+
+\begin{definition}[Kernel from second mixed differences]
+\label{def:kernel_from_second_mixed_differences}
+For distinct $\gamma,\eta\in\mathcal{H}$ define
+\[
+K(\gamma,\eta) := \frac12\,B(\gamma,\eta)
+= \frac12\Bigl(D(\delta_\gamma \oplus \delta_\eta) - D(\delta_\gamma) - D(\delta_\eta) + D(0)\Bigr).
+\]
+For the diagonal values define
+\[
+K(\gamma,\gamma) := D(\delta_\gamma)-D(0).
+\]
+\end{definition}
+
+\begin{proposition}[Symmetry]
+For all $\gamma,\eta\in\mathcal{H}$, $K(\gamma,\eta)=K(\eta,\gamma)$.
+\end{proposition}
+
+\begin{proof}
+For $\gamma\neq\eta$ this follows from symmetry of $B(\gamma,\eta)$.
+Diagonal symmetry is immediate.
+\end{proof}
+
+\subsection{Increment identity}
+
+The context-independence of second mixed differences implies a simple increment identity.
+Let $m\in\mathcal{M}$ and let $\gamma\in\mathcal{H}$ satisfy $\gamma\notin \mathrm{supp}(m)$.
+Then repeated use of the definition of $B$ yields
+\begin{equation}
+\label{eq:increment_identity}
+D(m\oplus \delta_\gamma)-D(m)
+=
+K(\gamma,\gamma) + 2\sum_{\eta\in\mathrm{supp}(m)} m(\eta)\,K(\eta,\gamma).
+\end{equation}
+
+\begin{proof}
+For $\eta\in\mathrm{supp}(m)$, consider adding $\delta_\eta$ to $m$ one unit at a time.
+By context-independence on disjoint supports, for each unit addition we have
+\[
+D(m\oplus \delta_\eta \oplus \delta_\gamma) - D(m\oplus \delta_\eta)
+=
+\bigl(D(m\oplus \delta_\gamma)-D(m)\bigr) + B(\eta,\gamma),
+\]
+and summing over $m(\eta)$ copies gives a total contribution of $m(\eta)B(\eta,\gamma)=2m(\eta)K(\eta,\gamma)$.
+Finally, the base increment at $m=0$ gives
+\[
+D(\delta_\gamma)-D(0)=K(\gamma,\gamma).
+\]
+Combining these contributions yields~\eqref{eq:increment_identity}.
+\end{proof}
+
+\subsection{Quadratic representation theorem}
+
+\begin{theorem}[Quadratic representation theorem]
+\label{thm:quadratic_representation}
+Assume the third-order obstruction principle (Axiom~\ref{ax:third_order_obstruction}), equivalently context-independence of second mixed differences on disjoint supports.
+Then there exists a symmetric kernel $K:\mathcal{H}\times\mathcal{H}\to\mathbb{R}$ such that for every $m\in\mathcal{M}$,
+\[
+D(m)-D(0)
+=
+\sum_{\gamma,\eta\in \mathrm{supp}(m)} m(\gamma)\,m(\eta)\,K(\gamma,\eta).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\mathrm{supp}(m)=\{\gamma_1,\dots,\gamma_N\}$ and write $n_r:=m(\gamma_r)$.
+Define a chain of bundles
+\[
+m^{(0)}:=0,\qquad
+m^{(k)}:=\bigoplus_{r=1}^k n_r\,\delta_{\gamma_r},
+\]
+so that $m^{(N)}=m$.
+Applying the increment identity~\eqref{eq:increment_identity} repeatedly, we obtain
+\[
+D(m^{(k)})-D(m^{(k-1)})
+=
+n_k^2 K(\gamma_k,\gamma_k)
++
+2\sum_{r=1}^{k-1} n_r n_k\,K(\gamma_r,\gamma_k),
+\]
+where the $n_k^2$ term arises by applying~\eqref{eq:increment_identity} successively $n_k$ times and summing the resulting arithmetic progression of pairwise contributions.
+Summing over $k=1,\dots,N$ yields
+\[
+D(m)-D(0)
+=
+\sum_{r=1}^N n_r^2 K(\gamma_r,\gamma_r)
++
+2\sum_{1\le r<t\le N} n_r n_t\,K(\gamma_r,\gamma_t),
+\]
+which is exactly
+\[
+\sum_{r=1}^N\sum_{t=1}^N n_r n_t\,K(\gamma_r,\gamma_t)
+=
+\sum_{\gamma,\eta\in \mathrm{supp}(m)} m(\gamma)\,m(\eta)\,K(\gamma,\eta).
+\]
+\end{proof}
+
+\subsection{Matrix form}
+
+For a fixed finite family of histories $\{\gamma_1,\dots,\gamma_N\}\subset\mathcal{H}$, define the multiplicity vector $\mathbf{n}\in\mathbb{R}^N$ by $\mathbf{n}_r:=m(\gamma_r)$ and define the matrix $K\in\mathbb{R}^{N\times N}$ by $K_{rt}:=K(\gamma_r,\gamma_t)$.
+Then Theorem~\ref{thm:quadratic_representation} reads
+\[
+D(m)-D(0)=\mathbf{n}^T K\,\mathbf{n}.
+\]
+
+At this stage no positivity has been assumed; positive semidefiniteness will be derived next from the signed residual nonnegativity assumption.
